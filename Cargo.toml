@@ -1,0 +1,222 @@
+# EDA (事件驱动架构) 基础设施 - 项目根配置
+# 
+# 该工作区包含了一个完整的事件驱动架构实现，由以下模块组成：
+#
+# 核心模块:
+#   - eda-core: 架构核心，定义了基础 trait 和类型
+#
+# 存储集成:
+#   - eda-postgres: PostgreSQL 事件存储实现
+#
+# 消息中间件集成:
+#   - eda-kafka: Apache Kafka 事件总线实现
+#   - eda-jetstream: NATS JetStream 事件总线实现
+#
+# 示例程序:
+#   - examples/simple-example: 基础使用示例
+#   - examples/postgres-example: PostgreSQL 集成示例
+#   - examples/jetstream-example: JetStream 集成示例
+#
+# 项目采用 Cargo Workspace 管理，实现了：
+# - 统一的依赖管理和版本控制
+# - 高效的代码共享和重用
+# - 简化的测试和构建流程
+# - 统一的项目元信息和发布管理
+
+[workspace]
+# Workspace 成员列表 - 按逻辑顺序组织
+members = [
+    # 核心模块，必须置于首位
+    "eda-core",
+    
+    # 存储实现模块
+    "eda-postgres",
+    
+    # 消息中间件集成模块
+    "eda-kafka",
+    "eda-jetstream",
+    
+    # 示例程序，用于学习和测试
+    "examples/simple-example",
+    "examples/postgres-example",
+    "examples/jetstream-example",
+]
+
+resolver = "2"
+
+# 工作区统一元信息
+# 所有成员 crate 都继承这些配置，保证了项目一致性
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["maofeng <hupeh@qq.com>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/tint/eda-infra"
+keywords = ["eda", "event-sourcing", "cqrs", "ddd", "messaging"]
+categories = ["development-tools", "asynchronous"]
+
+# 工作区共享依赖版本管理
+# 
+# 这种方式的优点：
+# 1. 统一管理: 所有 crate 使用相同的依赖版本
+# 2. 简化升级: 只需在一个地方修改版本号
+# 3. 减少冲突: 避免了不同模块依赖不同版本的问题
+# 4. 构建优化: Cargo 可以更好地优化编译和链接
+[workspace.dependencies]
+
+# ========================================
+# 内部 crate
+# ========================================
+
+eda-core = { path = "eda-core" }
+eda-jetstream = { path = "eda-jetstream" }
+eda-kafka = { path = "eda-kafka" }
+eda-postgres = { path = "eda-postgres" }
+
+# ========================================
+# 异步运行时和并发处理 (Async Runtime & Concurrency)
+# ========================================
+
+# Tokio - Rust 的主流异步运行时
+# features = ["full"] 启用所有特性，包括：
+# - macros: #[tokio::main], #[tokio::test] 等宏
+# - rt-multi-thread: 多线程运行时支持
+# - io-std: 标准 I/O 操作支持
+# - net: 网络 I/O 操作支持
+# - time: 定时器和延迟支持
+# - sync: 异步同步原语支持
+# - fs: 文件系统操作支持
+tokio = { version = "1.47", features = ["full"] }
+
+# Futures - 异步编程工具集
+# 提供 Stream、Sink 等高级异步抽象
+futures = "0.3"
+
+# Async-trait - 异步 trait 支持
+# 允许在 trait 中定义异步方法，是 EDA trait 的基础
+async-trait = "0.1"
+
+# ========================================
+# 序列化和反序列化 (Serialization)
+# ========================================
+
+# Serde - Rust 的主流序列化框架
+# features = ["derive"] 启用派生宏，简化结构体的序列化
+serde = { version = "1.0", features = ["derive"] }
+
+# Serde JSON - JSON 格式支持
+# 用于事件数据的序列化和 API 交互
+serde_json = "1.0"
+
+# ========================================
+# 基础数据类型 (Fundamental Data Types)
+# ========================================
+
+# UUID - 全局唯一标识符
+# features = ["v4", "serde"] 启用随机 UUID 和序列化支持
+# 用于事件 ID、聚合 ID 等全局唯一标识
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Chrono - 日期时间处理
+# features = ["serde"] 支持时间类型的序列化
+# 用于事件时间戳、过期检查等
+chrono = { version = "0.4", features = ["serde"] }
+
+time = "0.3"
+
+# ========================================
+# 错误处理和结果管理 (Error Handling)
+# ========================================
+
+# Thiserror - 用于定义自定义错误类型
+# 提供强类型、结构化的错误处理能力
+thiserror = "2.0"
+
+# Anyhow - 通用错误处理
+# 用于快速原型开发和示例代码
+anyhow = "1.0"
+
+# 重试和错误处理
+backoff = { version = "0.4", features = ["futures", "tokio"] }
+
+# ========================================
+# 日志和可观测性 (Logging & Observability)
+# ========================================
+
+# Tracing - 结构化日志和分布式追踪
+# 支持 span、event、结构化属性等现代可观测性特性
+tracing = "0.1"
+
+# Tracing Subscriber - 日志输出和过滤
+# features = ["env-filter"] 支持基于环境变量的日志过滤
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+log = "0.4"
+
+# ========================================
+# 高效数据结构 (Efficient Data Structures)
+# ========================================
+
+# DashMap - 并发安全的哈希表
+# 用于高性能的内存缓存和状态管理
+dashmap = "6.1"
+
+# Tokio Stream - 异步流处理工具
+# 提供 Stream trait 和相关工具函数
+tokio-stream = "0.1"
+
+# Bytes - 高效的字节操作
+# 提供零拷贝的字节缓冲区管理
+bytes = "1.0"
+
+# ========================================
+# 数据库集成 (Database Integration)
+# ========================================
+
+# SQLx - 异步数据库驱动
+# features = [
+#   "postgres": PostgreSQL 支持
+#   "runtime-tokio-rustls": 使用 Tokio + Rustls 的 TLS 实现
+#   "chrono": 时间类型支持
+#   "uuid": UUID 类型支持
+#   "json": JSON/JSONB 类型支持
+# ]
+sqlx = { version = "0.8", features = ["postgres", "runtime-tokio-rustls", "chrono", "uuid", "json"] }
+
+# ========================================
+# 消息中间件集成 (Message Middleware Integration)
+# ========================================
+
+# RDKafka - Apache Kafka Rust 客户端
+# 高性能的 Kafka 生产者和消费者实现
+rdkafka = "0.36"
+
+# Async NATS - NATS 异步客户端
+# 支持 NATS 和 JetStream 的异步操作
+async-nats = "0.33"
+
+# ========================================
+# 工具
+# ========================================
+
+url = "2.4"
+
+# ========================================
+# 测试和性能分析 (Testing & Performance Analysis)
+# ========================================
+
+# Tokio Test - 异步测试工具
+# 提供异步代码的测试辅助工具
+tokio-test = "0.4"
+
+# Mockall - Mock 对象生成
+# 用于单元测试中的依赖注入和行为验证
+mockall = "0.12"
+
+# Criterion - 性能基准测试
+# features = ["html_reports"] 生成 HTML 格式的性能报告
+criterion = { version = "0.5", features = ["html_reports"] }
+
+proptest = "1.0"
+
+testcontainers = "0.15"

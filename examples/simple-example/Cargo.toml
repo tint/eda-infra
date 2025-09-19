@@ -1,0 +1,22 @@
+[package]
+name = "simple-example"
+version = "0.1.0"
+edition.workspace = true
+
+[[bin]]
+name = "simple-example"
+path = "src/main.rs"
+
+[dependencies]
+# 只依赖核心包 - 轻量级！
+eda-core.workspace = true
+
+# 运行时
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+# 序列化
+serde.workspace = true
+serde_json.workspace = true
+
+# 工具
+uuid.workspace = true

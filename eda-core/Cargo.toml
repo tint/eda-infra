@@ -1,0 +1,48 @@
+[package]
+name = "eda-core"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+description = "Core traits and abstractions for Event-Driven Architecture"
+license.workspace = true
+keywords = ["eda", "event-sourcing", "cqrs", "ddd", "traits"]
+categories = ["development-tools", "asynchronous"]
+repository.workspace = true
+
+[lib]
+name = "eda_core"
+path = "src/lib.rs"
+
+[dependencies]
+# 异步运行时 (最小必需)
+tokio = { workspace = true, features = ["sync", "time", "rt", "macros", "rt-multi-thread"] }
+async-trait.workspace = true
+
+# 序列化 (核心功能必需)
+serde.workspace = true
+serde_json.workspace = true
+
+# 基础工具
+uuid.workspace = true
+chrono.workspace = true
+
+# 错误处理
+thiserror.workspace = true
+anyhow.workspace = true
+
+# 高性能并发数据结构
+dashmap.workspace = true
+
+# 轻量级日志
+tracing.workspace = true
+
+[dev-dependencies]
+tokio-test.workspace = true
+proptest.workspace = true
+
+[features]
+default = []
+# 启用额外的开发工具
+dev-tools = []
+# 启用性能基准测试
+benchmarks = []

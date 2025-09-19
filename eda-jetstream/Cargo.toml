@@ -1,0 +1,50 @@
+[package]
+name = "eda-jetstream"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+description = "NATS JetStream extension for EDA infrastructure"
+license.workspace = true
+repository.workspace = true
+keywords = ["event-driven", "jetstream", "nats", "messaging", "streaming"]
+categories = ["asynchronous", "network-programming"]
+
+[lib]
+name = "eda_jetstream"
+path = "src/lib.rs"
+
+[dependencies]
+# Core dependencies
+eda-core.workspace = true
+async-nats = "0.42"
+tokio.workspace = true
+futures.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+thiserror.workspace = true
+anyhow.workspace = true
+
+# Utilities
+uuid.workspace = true
+tracing.workspace = true
+bytes.workspace = true
+async-trait.workspace = true
+
+# Time handling
+chrono.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+tokio-test.workspace = true
+mockall.workspace = true
+criterion.workspace = true
+testcontainers.workspace = true
+
+[features]
+default = []
+test-utils = []
+

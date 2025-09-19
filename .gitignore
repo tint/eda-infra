@@ -1,0 +1,49 @@
+# Rust
+/target/
+**/target/
+Cargo.lock
+**/*.rs.bk
+
+# IDE
+.idea/
+.vscode/
+.zed
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Test artifacts
+junit.xml
+coverage/
+
+# Documentation build
+book/
+docs/_build/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Benchmarks
+criterion/
+
+# Local configuration
+config.local.toml

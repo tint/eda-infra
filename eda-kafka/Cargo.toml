@@ -1,0 +1,67 @@
+[package]
+name = "eda-kafka"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+description = "Apache Kafka implementation for EDA infrastructure"
+license.workspace = true
+keywords = ["eda", "event-sourcing", "kafka", "messaging", "stream"]
+categories = ["network-programming", "asynchronous"]
+repository.workspace = true
+
+[lib]
+name = "eda_kafka"
+path = "src/lib.rs"
+
+[dependencies]
+# 核心包依赖
+eda-core.workspace = true
+
+# Kafka 客户端
+rdkafka = { workspace = true, features = [
+    "cmake-build",
+    "ssl",
+    "sasl",
+    "zstd",
+    "libz"
+] }
+
+# 基础异步支持 (与核心包版本保持一致)
+tokio = { workspace = true, features = ["sync", "time", "rt", "macros"] }
+async-trait.workspace = true
+
+# 序列化 (与核心包版本保持一致)
+serde.workspace = true
+serde_json.workspace = true
+
+# 工具库
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# 并发和异步工具
+futures.workspace = true
+
+# 重试和错误处理
+backoff.workspace = true
+
+# 性能基准测试 (可选)
+criterion = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio-test.workspace = true
+testcontainers.workspace = true
+
+[features]
+default = []
+# 启用 SSL 支持
+ssl = ["rdkafka/ssl"]
+# 启用 SASL 认证
+sasl = ["rdkafka/sasl"] 
+# 启用压缩
+compression = ["rdkafka/zstd", "rdkafka/libz"]
+# 启用调试日志
+debug = []
+# 启用性能基准测试
+benchmarks = ["criterion"]
